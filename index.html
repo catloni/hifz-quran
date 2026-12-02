@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>حفظ — خاصية الحفظ (مثل ترتيل)</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>حفظ</h1>
+    <p>اقرأ الآيات، وسيتم إخفاؤها. ابدأ التسميع: إن أصبت ظهرت بالأخضر، وإن أخطأت ظهرت باللون الأحمر.</p>
+  </header>
+
+  <div class="card">
+    <div class="controls">
+      <label>السورة:</label>
+      <select id="surah"></select>
+      <label>من آية:</label>
+      <input id="from" type="number" min="1" value="1" style="width:70px" />
+      <label>إلى آية:</label>
+      <input id="to" type="number" min="1" value="5" style="width:70px" />
+      <button id="loadBtn">تحميل</button>
+    </div>
+    <div class="status">
+      <span>التقدم: <b id="progress">0 / 0</b></span>
+      <span>المتبقي: <b id="remaining">0</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="verse-box" id="verseBox">حمّل آيات للبدء</div>
+    <div class="transcript" id="transcript"></div>
+    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button id="micBtn" class="mic-btn">🎤 ابدأ التسميع</button>
+      <button id="resetBtn" class="secondary">↺ إعادة</button>
+      <button id="revealBtn" class="secondary">إظهار الكل</button>
+    </div>
+    <p class="note">ملاحظة: التعرف على الصوت يعمل بشكل أفضل في متصفح Chrome. تأكد من السماح باستخدام الميكروفون.</p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

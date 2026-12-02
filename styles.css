@@ -1,0 +1,44 @@
+:root {
+  --bg: #f7f3ea;
+  --card: #ffffff;
+  --ink: #1f2a1f;
+  --muted: #6b7280;
+  --green: #1e7e34;
+  --red: #c0392b;
+  --accent: #2d5a27;
+  --border: #e5e0d3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  background: var(--bg);
+  color: var(--ink);
+  direction: rtl;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
+header { text-align: center; padding: 12px 0 8px; }
+header h1 { margin: 0; color: var(--accent); font-size: 26px; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls label { font-size: 14px; color: var(--muted); }
+.controls select, .controls input { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 15px; background: #fff; }
+.controls button { padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-family: inherit; font-size: 15px; cursor: pointer; }
+.controls button.secondary { background: #8a8a8a; }
+.controls button.danger { background: var(--red); }
+.controls button:disabled { opacity: 0.5; cursor: not-allowed; }
+.status { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.status b { color: var(--ink); }
+.verse-box { line-height: 2.2; font-size: 24px; text-align: right; }
+.word { display: inline-block; margin: 0 2px; padding: 0 4px; border-radius: 6px; transition: background 0.2s; }
+.word.hidden { color: transparent; background: #e8e2d4; min-width: 24px; }
+.word.correct { color: var(--green); }
+.word.wrong { color: var(--red); font-weight: bold; }
+.word.skipped { color: #9ca3af; }
+.ayah-num { display: inline-block; font-size: 14px; color: var(--muted); background: #f0eadc; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align: center; margin: 0 6px; vertical-align: middle; }
+.mic-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; font-size: 18px; border-radius: 40px; }
+.mic-btn.listening { background: var(--red); animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.transcript { margin-top: 10px; padding: 10px; background: #f0eadc; border-radius: 8px; font-size: 15px; color: var(--muted); min-height: 24px; direction: rtl; }
+.note { font-size: 13px; color: var(--muted); margin-top: 8px; }
