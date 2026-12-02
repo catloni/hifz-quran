@@ -125,6 +125,8 @@ function updateStatus() {
   const total = flat.length;
   $('progress').textContent = `${correctCount} / ${total}`;
   $('remaining').textContent = total - pos >= 0 ? (total - pos) : 0;
+  const fill = $('barFill');
+  if (fill) fill.style.width = (total ? (correctCount / total * 100) : 0) + '%';
 }
 
 const LOOKAHEAD = 4;
