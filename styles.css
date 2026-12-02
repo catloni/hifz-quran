@@ -1,0 +1,307 @@
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --green: #16a34a;
+  --red: #dc2626;
+  --accent: #16a34a;
+  --border: #e5e7eb;
+  --hidden-bg: #f3f4f6;
+  --hidden-text: transparent;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+  background: var(--bg);
+  color: var(--ink);
+  direction: rtl;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.topbar {
+  text-align: center;
+  padding: 4px 0 20px;
+}
+
+.brand {
+  font-family: "Amiri", serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.setup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  background: #fafafa;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 180px;
+}
+
+.field.small {
+  flex: 0 0 90px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.field select,
+.field input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field select:focus,
+.field input:focus {
+  border-color: var(--accent);
+}
+
+.primary {
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  height: 42px;
+  transition: opacity 0.15s;
+}
+
+.primary:hover { opacity: 0.9; }
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.progress {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  background: #fafafa;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.progress-row b {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.verse-card {
+  padding: 24px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 18px;
+  min-height: 180px;
+  background: #fff;
+}
+
+.verse-box {
+  font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif;
+  line-height: 2.6;
+  font-size: 30px;
+  text-align: right;
+  direction: rtl;
+  word-wrap: break-word;
+  color: var(--ink);
+}
+
+.word {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.word.hidden {
+  color: var(--hidden-text);
+  background: var(--hidden-bg);
+  min-width: 30px;
+  border-radius: 8px;
+}
+
+.word.correct {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.word.wrong {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.word.skipped {
+  color: #9ca3af;
+}
+
+.ayah-num {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--hidden-bg);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  margin: 0 6px;
+  vertical-align: middle;
+  font-family: "Noto Naskh Arabic", serif;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 6px 0 12px;
+}
+
+.mic-btn {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(22,163,74,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+
+.mic-btn:hover { transform: scale(1.05); }
+
+.mic-btn.listening {
+  background: var(--red);
+  box-shadow: 0 8px 22px rgba(220,38,38,0.4);
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.secondary-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ghost {
+  padding: 9px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ghost:hover {
+  background: var(--hidden-bg);
+}
+
+.transcript {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--hidden-bg);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 24px;
+  direction: rtl;
+  text-align: right;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+  .verse-box { font-size: 24px; line-height: 2.3; }
+  .mic-btn { width: 76px; height: 76px; font-size: 32px; }
+  .brand { font-size: 30px; }
+}
